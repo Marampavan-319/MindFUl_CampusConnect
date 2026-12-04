@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusConnect | Your Campus. Your Community. One Platform.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="platform.css" />
+</head>
+<body>
+  <header class="landing-header" id="home">
+    <div class="landing-nav-inner">
+      <a href="index.html" class="brand-mark" aria-label="CampusConnect Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L2 8.5L12 14L22 8.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M6 10.8V16.2C6 17.8 8.7 19.5 12 19.5C15.3 19.5 18 17.8 18 16.2V10.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M21 9.5V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text-group">
+          <span class="brand-name">Campus<span>Connect</span></span>
+          <span class="brand-tagline">Academic &amp; Institutional Portal</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="is-active">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="roles.html" class="btn-pill-primary btn-sm">Get Started</a>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="landing-menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-drawer" id="landing-mobile-drawer">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#events">Events</a>
+      <a href="#contact">Contact</a>
+      <a href="roles.html" class="btn-pill-primary btn-sm" style="margin-top: 6px; width: fit-content;">Get Started</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">
+            <span class="role-pill-dot" aria-hidden="true"></span>
+            Modern College Campus Management Platform
+          </span>
+          <h1 class="hero-title">
+            Your Campus. Your Community. <span class="accent">One Platform.</span>
+          </h1>
+          <p class="hero-description">
+            CampusConnect brings students, faculty, student coordinators, and institutional administrators together—streamlining campus announcements, events, clubs, competitions, calendars, and student services in one clean workspace.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="roles.html" class="btn-pill-primary">
+              <span>Get Started</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#events" class="btn-secondary">Explore Upcoming Events</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hero-metric-card">
+              <div class="hero-metric-value">4 Roles</div>
+              <div class="hero-metric-label">Tailored campus portals</div>
+            </div>
+            <div class="hero-metric-card">
+              <div class="hero-metric-value">24+</div>
+              <div class="hero-metric-label">Active clubs &amp; societies</div>
+            </div>
+            <div class="hero-metric-card">
+              <div class="hero-metric-value">100%</div>
+              <div class="hero-metric-label">Unified event &amp; notice sync</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-illustration-card">
+          <svg
+            viewBox="0 0 520 400"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Illustration of a vibrant college campus with academic hall, events calendar, and student community cards"
+          >
+            <circle cx="260" cy="200" r="168" fill="#FFFFFF" />
+            <circle cx="105" cy="92" r="24" fill="#EAF3FF" />
+            <circle cx="425" cy="98" r="18" fill="#FCECF5" />
+            <circle cx="418" cy="306" r="22" fill="#FFF1E5" />
+
+            <!-- Campus Ground -->
+            <rect x="64" y="316" width="392" height="16" rx="8" fill="#EDE9FE" />
+            <rect x="148" y="308" width="224" height="12" rx="6" fill="#DDD6FE" />
+
+            <!-- Campus Left & Right Wings -->
+            <rect x="94" y="206" width="88" height="110" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2.2" />
+            <rect x="338" y="206" width="88" height="110" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2.2" />
+            <rect x="112" y="226" width="20" height="24" rx="5" fill="#EAF3FF" />
+            <rect x="144" y="226" width="20" height="24" rx="5" fill="#EAF3FF" />
+            <rect x="112" y="264" width="20" height="24" rx="5" fill="#EDE9FE" />
+            <rect x="144" y="264" width="20" height="24" rx="5" fill="#EDE9FE" />
+            <rect x="356" y="226" width="20" height="24" rx="5" fill="#FCECF5" />
+            <rect x="388" y="226" width="20" height="24" rx="5" fill="#FCECF5" />
+            <rect x="356" y="264" width="20" height="24" rx="5" fill="#FFF1E5" />
+            <rect x="388" y="264" width="20" height="24" rx="5" fill="#FFF1E5" />
+
+            <!-- Central University Hall -->
+            <rect x="174" y="148" width="172" height="168" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.4" />
+            <path d="M164 152L260 98L356 152H164Z" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.4" stroke-linejoin="round" />
+            <rect x="232" y="64" width="56" height="42" rx="8" fill="#5B21B6" />
+            <path d="M226 68L260 40L294 68H226Z" fill="#171B50" />
+            <circle cx="260" cy="84" r="13" fill="#FFFFFF" />
+            <path d="M260 77V84L265 87" stroke="#6D28D9" stroke-width="2.2" stroke-linecap="round" />
+
+            <!-- Columns -->
+            <rect x="190" y="166" width="14" height="114" rx="4" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6" />
+            <rect x="220" y="166" width="14" height="114" rx="4" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6" />
+            <rect x="286" y="166" width="14" height="114" rx="4" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6" />
+            <rect x="316" y="166" width="14" height="114" rx="4" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6" />
+            <path d="M242 316V258C242 248.059 250.059 240 260 240C269.941 240 278 248.059 278 258V316H242Z" fill="#6D28D9" />
+
+            <!-- Floating Card 1: Events Calendar -->
+            <g transform="translate(36, 94)">
+              <rect x="0" y="0" width="134" height="84" rx="16" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2" />
+              <rect x="14" y="14" width="32" height="32" rx="10" fill="#EAF3FF" />
+              <rect x="22" y="22" width="16" height="16" rx="3" stroke="#2563EB" stroke-width="2" />
+              <rect x="56" y="18" width="62" height="9" rx="4.5" fill="#171B50" />
+              <rect x="56" y="33" width="44" height="7" rx="3.5" fill="#94A3B8" />
+              <rect x="14" y="58" width="104" height="10" rx="5" fill="#EDE9FE" />
+              <rect x="14" y="58" width="72" height="10" rx="5" fill="#6D28D9" />
+            </g>
+
+            <!-- Floating Card 2: Clubs & Community -->
+            <g transform="translate(348, 108)">
+              <rect x="0" y="0" width="136" height="86" rx="16" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2" />
+              <circle cx="32" cy="32" r="14" fill="#FCECF5" />
+              <circle cx="52" cy="32" r="14" fill="#FFF1E5" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="72" cy="32" r="14" fill="#EDE9FE" stroke="#FFFFFF" stroke-width="2" />
+              <rect x="18" y="56" width="96" height="8" rx="4" fill="#171B50" />
+              <rect x="18" y="69" width="64" height="6" rx="3" fill="#A78BFA" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="landing-section is-tinted" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">About CampusConnect</span>
+          <h2 class="section-title">Designed for every corner of campus life</h2>
+          <p class="section-subtitle">
+            Replace scattered spreadsheets, bulletin boards, and group chats with one structured, role-aware digital campus hub.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-panel">
+            <h3>Built for Academic &amp; Student Collaboration</h3>
+            <p>
+              Students discover verified events, join clubs, track competition deadlines, and report lost items effortlessly—while Faculty and Student Coordinators publish announcements and manage participation cleanly.
+            </p>
+          </article>
+          <article class="about-panel">
+            <h3>Role-Based Access &amp; Institutional Oversight</h3>
+            <p>
+              Dedicated portals for Students, Faculty, Student Coordinators, and Administrators keep workflows organized. Faculty and Administrator onboarding is separated from student access for clear campus governance.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Features Section -->
+    <section class="landing-section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Platform Features</span>
+          <h2 class="section-title">Everything your campus needs in one place</h2>
+          <p class="section-subtitle">
+            Clean modules engineered for fast communication, transparent event tracking, and thriving student communities.
+          </p>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="feature-card">
+            <span class="icon-tile lavender" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M18 8A6 6 0 0 0 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M13.73 21A2 2 0 0 1 10.27 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3>Verified Announcements</h3>
+            <p>Receive real-time academic circulars, department notices, and campus alerts filtered by category and priority.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="icon-tile sky" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2" />
+                <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3>Events &amp; One-Click RSVP</h3>
+            <p>Browse seminars, cultural fests, and workshops, register in one click, and view instant digital event passes.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="icon-tile pink" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M17 21V19A4 4 0 0 0 13 15H5A4 4 0 0 0 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" />
+                <path d="M23 21V19A4 4 0 0 0 19 15.13M16 3.13A4 4 0 0 1 16 10.87" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3>Clubs &amp; Competitions</h3>
+            <p>Explore technical, cultural, and sports societies alongside inter-college hackathons and case competitions.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="icon-tile peach" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+                <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3>Campus Lost &amp; Found</h3>
+            <p>Report misplaced ID cards, laptops, or books and reunite found belongings with owners through verified listings.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="icon-tile lavender" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2" />
+                <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" />
+                <path d="M21 15L16 10L6 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>Event Photo Gallery</h3>
+            <p>Relive memorable convocations, tech fests, and cultural nights in a curated campus highlight gallery.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="icon-tile sky" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15A2 2 0 0 1 19 17H7L3 21V5A2 2 0 0 1 5 3H19A2 2 0 0 1 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>Structured Feedback Loop</h3>
+            <p>Share constructive feedback on campus facilities and events directly with administrators for faster resolution.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Campus Events Preview -->
+    <section class="landing-section is-tinted" id="events">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Upcoming Campus Events</span>
+          <h2 class="section-title">What’s happening around campus</h2>
+          <p class="section-subtitle">
+            Preview upcoming academic summits, workshops, and cultural showcases. Sign in through Role Selection to register.
+          </p>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="preview-card">
+            <span class="badge badge-purple">Technical Symposium</span>
+            <h3>AI &amp; Cloud Systems Summit 2026</h3>
+            <p>Keynotes from industry architects, live cloud architecture labs, and faculty-led research demos.</p>
+            <div class="preview-meta">
+              <span>Dec 12, 2026 &bull; 10:00 AM</span>
+              <span>Main Auditorium</span>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <span class="badge badge-pink">Cultural Showcase</span>
+            <h3>Winter Harmony Cultural Night</h3>
+            <p>An evening of acoustic music, contemporary dance, and student theater at the Central Amphitheatre.</p>
+            <div class="preview-meta">
+              <span>Dec 16, 2026 &bull; 6:00 PM</span>
+              <span>Open Air Amphitheatre</span>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <span class="badge badge-sky">Career &amp; Research</span>
+            <h3>Annual Research Poster Expo</h3>
+            <p>Undergraduate and faculty research teams present prototypes and peer-reviewed posters across departments.</p>
+            <div class="preview-meta">
+              <span>Dec 20, 2026 &bull; 9:30 AM</span>
+              <span>Innovation Atrium</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clubs & Competitions Preview -->
+    <section class="landing-section" id="clubs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Clubs &amp; Competitions</span>
+          <h2 class="section-title">Join communities and compete at scale</h2>
+          <p class="section-subtitle">
+            Connect with student-led organizations and challenge your skills in campus-wide competitions.
+          </p>
+        </div>
+
+        <div class="cards-grid-2">
+          <article class="preview-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <span class="badge badge-purple">Student Clubs</span>
+              <span style="font-size:0.82rem; font-weight:600; color:var(--body-slate);">4 Featured Societies</span>
+            </div>
+            <h3>Robotics Guild, ACM Coding Chapter, Literary Society &amp; Eco Club</h3>
+            <p>
+              Explore weekly workshops, peer mentorship sessions, and project sprints coordinated by verified student leaders and faculty advisors.
+            </p>
+            <div style="margin-top: 6px;">
+              <a href="roles.html" class="btn-secondary btn-sm">Explore Clubs in Portal</a>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <span class="badge badge-peach">Competitions</span>
+              <span style="font-size:0.82rem; font-weight:600; color:var(--body-slate);">Open for Registration</span>
+            </div>
+            <h3>CampusHack 2026, National Debate Cup &amp; Product Design Sprint</h3>
+            <p>
+              Form teams, track submission deadlines on the Campus Calendar, and earn institutional recognition and awards.
+            </p>
+            <div style="margin-top: 6px;">
+              <a href="roles.html" class="btn-secondary btn-sm">View Competitions</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Campus<span>Connect</span></div>
+          <p class="footer-copy">
+            A modern campus management platform unifying announcements, events, clubs, competitions, and academic coordination.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#events">Upcoming Events</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="roles.html">Role Selection</a></li>
+            <li><a href="student-login.html">Student Login</a></li>
+            <li><a href="faculty-login.html">Faculty Login</a></li>
+            <li><a href="coordinator-login.html">Coordinator Login</a></li>
+            <li><a href="admin-login.html">Administrator Login</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Campus Contact</h4>
+          <ul class="footer-links">
+            <li>support@campusconnect.edu</li>
+            <li>+1 (555) 234-8910</li>
+            <li>Academic Block A, Room 104</li>
+            <li>Mon – Fri, 8:30 AM – 5:30 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CampusConnect. Frontend Demonstration Platform.</span>
+        <span>Built for Students, Faculty, Coordinators &amp; Administrators.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
