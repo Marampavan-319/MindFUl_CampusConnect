@@ -1,0 +1,243 @@
+{
+  "info": {
+    "name": "CampusConnect Backend API",
+    "description": "Postman collection covering Health, Authentication, Role Hierarchy User Creation, Announcements, Events & Registrations, Clubs & Memberships, Competitions, Lost & Found, Feedback, and Notifications.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "2. Auth - Login (Administrator)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@campusconnect.edu\",\n  \"password\": \"YourAdminPassword\",\n  \"role\": \"Administrator\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "3. Auth - Current Session (Me)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "4. Users - Create Faculty (by Admin)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Dr. Evelyn Carter\",\n  \"email\": \"faculty@campusconnect.edu\",\n  \"password\": \"FacultyPass123!\",\n  \"institutionalId\": \"FAC-2026-0418\",\n  \"role\": \"Faculty\",\n  \"department\": \"Computer Science & Engineering\"\n}"
+        },
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "5. Auth - Login (Faculty)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"faculty@campusconnect.edu\",\n  \"password\": \"FacultyPass123!\",\n  \"role\": \"Faculty\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "6. Users - Create Student (by Faculty)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Aarav Mehta\",\n  \"email\": \"student@campusconnect.edu\",\n  \"password\": \"StudentPass123!\",\n  \"institutionalId\": \"STU-2026-1042\",\n  \"role\": \"Student\",\n  \"department\": \"Computer Science & Engineering\"\n}"
+        },
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "7. Users - Create Student Coordinator (by Faculty)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Riya Sharma\",\n  \"email\": \"coordinator@campusconnect.edu\",\n  \"password\": \"CoordPass123!\",\n  \"institutionalId\": \"CRD-2026-0215\",\n  \"role\": \"Student Coordinator\",\n  \"department\": \"Information Technology\"\n}"
+        },
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "8. Announcements - Create (Faculty/Admin/Coordinator)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"CS302 Cloud Lab Submission Extended\",\n  \"description\": \"Submission deadline extended by 48 hours.\",\n  \"category\": \"Department\",\n  \"pinned\": true\n}"
+        },
+        "url": "{{baseUrl}}/announcements"
+      }
+    },
+    {
+      "name": "9. Announcements - List",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/announcements"
+      }
+    },
+    {
+      "name": "10. Events - Propose Event (Faculty/Coordinator)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"AI & Cloud Systems Summit 2026\",\n  \"description\": \"Keynotes and live Kubernetes labs.\",\n  \"category\": \"Technical\",\n  \"date\": \"2026-12-12\",\n  \"time\": \"10:00 AM - 4:30 PM\",\n  \"venue\": \"Main Auditorium\",\n  \"organizer\": \"ACM Coding Chapter\",\n  \"capacity\": 240\n}"
+        },
+        "url": "{{baseUrl}}/events"
+      }
+    },
+    {
+      "name": "11. Events - Approve Event (Admin)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Approved\"\n}"
+        },
+        "url": "{{baseUrl}}/events/1/status"
+      }
+    },
+    {
+      "name": "12. Clubs - Create Club (Admin/Faculty/Coordinator)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"ACM Coding Chapter\",\n  \"description\": \"Competitive programming and system design workshops.\",\n  \"category\": \"Technical\",\n  \"schedule\": \"Wednesdays 5:00 PM\",\n  \"coordinatorId\": 4\n}"
+        },
+        "url": "{{baseUrl}}/clubs"
+      }
+    },
+    {
+      "name": "13. Auth - Login (Student)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"student@campusconnect.edu\",\n  \"password\": \"StudentPass123!\",\n  \"role\": \"Student\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "14. Events - List Approved Events",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/events"
+      }
+    },
+    {
+      "name": "15. Events - Student Register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/events/1/register"
+      }
+    },
+    {
+      "name": "16. Events - Student My Registrations",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/events/my-registrations"
+      }
+    },
+    {
+      "name": "17. Clubs - List Available Clubs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/clubs"
+      }
+    },
+    {
+      "name": "18. Clubs - Student Join Request",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/clubs/1/join"
+      }
+    },
+    {
+      "name": "19. Auth - Login (Student Coordinator)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"coordinator@campusconnect.edu\",\n  \"password\": \"CoordPass123!\",\n  \"role\": \"Student Coordinator\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "20. Clubs - View Pending Requests (Coordinator)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/clubs/requests?status=Pending"
+      }
+    },
+    {
+      "name": "21. Clubs - Approve Membership Request (Coordinator)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decision\": \"Approved\",\n  \"note\": \"Welcome to ACM Coding Chapter!\"\n}"
+        },
+        "url": "{{baseUrl}}/clubs/requests/1"
+      }
+    },
+    {
+      "name": "22. Clubs - Joined Clubs (Student)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/clubs/joined"
+      }
+    },
+    {
+      "name": "23. Clubs - Student Leave Club",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/clubs/1/leave"
+      }
+    },
+    {
+      "name": "24. Auth - Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout"
+      }
+    }
+  ]
+}

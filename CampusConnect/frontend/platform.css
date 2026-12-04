@@ -1340,6 +1340,63 @@ body.dashboard-body {
   box-shadow: 0 28px 60px -16px rgba(23, 27, 80, 0.28);
 }
 
+.modal-card.modal-wide {
+  max-width: 680px;
+}
+
+.student-assign-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border-lavender);
+  background-color: var(--bg-lavender-soft);
+}
+
+.student-select-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.student-select-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.student-select-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-lavender);
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.student-select-row:hover {
+  border-color: var(--purple-400);
+  background-color: #faf8ff;
+}
+
+.student-select-row input[type='checkbox'] {
+  accent-color: var(--purple-600);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
 .modal-header {
   display: flex;
   align-items: center;
@@ -1375,6 +1432,44 @@ body.dashboard-body {
   border-radius: 18px;
   background-color: var(--bg-lavender-soft);
   color: var(--body-slate);
+}
+
+.status-banner.is-error {
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+}
+
+.sidebar-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--purple-700);
+}
+
+.sidebar-subnav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 14px;
+  margin-left: 10px;
+  border-left: 1.5px solid var(--bg-lavender);
+}
+
+.sidebar-sublink {
+  padding: 8px 12px;
+  font-size: 0.85rem;
 }
 
 /* ==========================================================================

@@ -1,12 +1,40 @@
 /**
  * CampusConnect — Shared Auth & Landing UI Behavior
- * Handles password visibility toggles, required-field validation,
- * demo login flow, forgot password modal, and mobile navigation drawer.
+ * Connects login and forgot-password forms to the backend session API.
  */
 (() => {
   'use strict';
 
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function getApiBase() {
+    if (window.CampusAPI && window.CampusAPI.API_BASE) {
+      return window.CampusAPI.API_BASE;
+    }
+    if (window.location.port === '5000') return '/api';
+    const protocol = window.location.protocol === 'https:' ? 'https:' : 'http:';
+    const host = window.location.hostname || 'localhost';
+    return `${protocol}//${host}:5000/api`;
+  }
+
+  async function apiPost(path, body) {
+    if (window.CampusAPI) {
+      return window.CampusAPI.request(path, { method: 'POST', body });
+    }
+    const res = await fetch(`${getApiBase()}${path}`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok || data.success === false) {
+      const err = new Error(data.message || 'Request failed.');
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
 
   /**
    * Toggle input type between 'password' and 'text' for password fields.
@@ -144,49 +172,39 @@
   }
 
   /**
-   * Demo Login form submit handler + quick-fill demo credentials button.
+   * Real authentication login form submit handler.
    */
   function initLoginForms() {
     const loginForms = document.querySelectorAll('.login-form[data-auth-role]');
     loginForms.forEach((form) => {
       const role = form.getAttribute('data-auth-role');
       const redirectUrl = form.getAttribute('data-redirect');
+      const submitBtn = form.querySelector('button[type="submit"]');
 
-      const fillDemoBtn = document.querySelector('[data-fill-demo]');
-      if (fillDemoBtn) {
-        fillDemoBtn.addEventListener('click', () => {
-          const [demoEmail, demoPass] = fillDemoBtn.getAttribute('data-fill-demo').split('|');
-          const emailInput = form.querySelector('input[name="officialEmail"]');
-          const passInput = form.querySelector('input[name="password"]');
-          if (emailInput && passInput) {
-            emailInput.value = demoEmail;
-            passInput.value = demoPass;
-            renderFieldState(emailInput, '');
-            renderFieldState(passInput, '');
-            hideBanner();
-          }
-        });
-      }
-
-      wireFormValidation(form, () => {
+      wireFormValidation(form, async () => {
         const email = form.querySelector('input[name="officialEmail"]').value.trim();
+        const password = form.querySelector('input[name="password"]').value;
+
+        if (submitBtn) submitBtn.disabled = true;
+
         try {
-          sessionStorage.setItem('campusconnect_active_role', role);
-          sessionStorage.setItem('campusconnect_active_email', email);
-        } catch {
-          // Ignore sessionStorage restrictions
-        }
+          await apiPost('/auth/login', { email, password, role });
 
-        showBanner(
-          'success',
-          `Signed in as ${role} (Demo)`,
-          `Opening your CampusConnect ${role} Dashboard...`
-        );
+          showBanner(
+            'success',
+            `Signed in as ${role}`,
+            `Opening your CampusConnect ${role} Dashboard...`
+          );
 
-        if (redirectUrl) {
-          window.setTimeout(() => {
-            window.location.href = redirectUrl;
-          }, 550);
+          if (redirectUrl) {
+            window.setTimeout(() => {
+              window.location.href = redirectUrl;
+            }, 350);
+          }
+        } catch (err) {
+          showBanner('error', 'Sign In Failed', err.message || 'Invalid email or password.');
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
         }
       });
     });
@@ -217,18 +235,27 @@
     });
 
     if (forgotForm) {
-      wireFormValidation(forgotForm, () => {
+      wireFormValidation(forgotForm, async () => {
         const email = forgotForm.querySelector('input[name="officialEmail"]').value.trim();
-        showBanner(
-          'success',
-          'Reset Link Preview Sent',
-          `In a live environment, a password reset link would be sent to ${email}.`,
-          {
-            banner: 'forgot-status-banner',
-            title: 'forgot-status-title',
-            text: 'forgot-status-text',
-          }
-        );
+        const bannerIds = {
+          banner: 'forgot-status-banner',
+          title: 'forgot-status-title',
+          text: 'forgot-status-text',
+        };
+        try {
+          const result = await apiPost('/auth/forgot-password', { email });
+          const devTokenInfo = result?.data?.resetToken
+            ? ` (Dev reset token: ${result.data.resetToken})`
+            : '';
+          showBanner(
+            'success',
+            'Reset Request Processed',
+            `${result.message || `If an account exists for ${email}, reset instructions have been issued.`}${devTokenInfo}`,
+            bannerIds
+          );
+        } catch (err) {
+          showBanner('error', 'Request Failed', err.message || 'Unable to process request.', bannerIds);
+        }
       });
     }
   }

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!CampusConnect/backend/.env.example
+
+# SQLite databases and sessions
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+CampusConnect/backend/data/
+
+# Logs
+*.log
+.DS_Store
+Thumbs.db
